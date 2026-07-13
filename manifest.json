@@ -1,0 +1,17 @@
+{
+    "name": "AgroRain",
+    "short_name": "AgroRain",
+    "start_url": "index.html",
+    "display": "fullscreen",
+    "Background_color": "#1f1f1f",
+    "theme_color": "#1f1f1f",
+    "orientation": "portrait",
+    "scope": "./",
+    "icons": [
+        {
+            "src": "./img/icons/siteIcon.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        }
+    ]
+}

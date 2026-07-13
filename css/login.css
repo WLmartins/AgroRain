@@ -1,0 +1,223 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    background-color: #f5f7fe;
+    height: 100%;
+    overflow: hidden;
+    background-color: rgba(10, 247, 10, 0.102);
+
+}
+
+#logo {
+    display: flex;
+    justify-content: center;
+    padding: 40px;
+    font: bolder 40pt arial;
+    color: rgb(2, 146, 19);
+    transition: 0.2s ease-in-out;
+    animation: pulse 15s infinite;
+
+}
+
+@keyframes pulse {
+    0% {
+        letter-spacing: 0px;
+        text-shadow: -2px 0 5px rgba(2, 146, 19, 0.8);
+    }
+
+    20% {
+        letter-spacing: 1px;
+
+        text-shadow: 4px 0 15px rgba(2, 146, 19, 0.2);
+    }
+
+    40% {
+        letter-spacing: 1px;
+
+        text-shadow: 4px 0 15px rgba(2, 146, 19, 0.2);
+    }
+
+    60% {
+        letter-spacing: 1px;
+
+        text-shadow: 4px 0 15px rgba(2, 146, 19, 0.2);
+    }
+
+
+    100% {
+        letter-spacing: 0px;
+
+        text-shadow: -2px 0 5px rgb(2, 146, 19, 0.8);
+    }
+
+}
+
+#logo:hover {
+    transform: scale(1.05);
+    cursor: pointer;
+
+
+}
+
+#modalLogin {
+    flex-direction: column;
+    background-color: rgb(247, 249, 247);
+    border-radius: 20px;
+    box-shadow: 0 0 8px rgb(54, 188, 58);
+    display: flex;
+    width: 50vw;
+    height: 50vh;
+    left: 50%;
+    transform: translate(50%, 40%);
+    gap: 15px;
+    justify-content: center;
+    text-align: center;
+    align-items: center;
+}
+
+#modalCadastro {
+    position: absolute;
+    background-color: rgb(247, 249, 247);
+    border-radius: 20px;
+    box-shadow: 0 0 8px rgb(54, 188, 58);
+    display: none;
+    flex-direction: column;
+    width: 30vw;
+    height: 70vh;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%,-40%);
+    gap: 15px;
+    justify-content: center;
+    text-align: center;
+    align-items: center;
+
+
+}
+
+
+#modalCadastro input {
+    display: flex;
+    width: 100%;
+    height: 60%;
+    border: none;
+    border-bottom: 1px solid black;
+    border-radius: 20px;
+}
+
+
+#modalLogin label {
+    font-size: 1.3rem;
+    font: bold;
+}
+
+#modalLogin input {
+    width: 70%;
+    height: 10%;
+    border: none;
+    border-bottom: 1px solid black;
+    border-radius: 20px;
+}
+
+#modalLogin button, 
+#modalCadastro button {
+    padding: 5px;
+    border-radius: 50px;
+    width: 10vw;
+    transition: 0.2s ease-in-out;
+    border: none;
+    box-shadow: 0 0 8px rgb(54, 188, 58);
+
+}
+
+#modalCadastro button:hover,
+#modalLogin button:hover {
+    transform: scale(1.2);
+    background-color: rgba(54, 188, 58);
+    color: #f5f7fe;
+    cursor: pointer;
+}
+
+.enunciadoLogin {
+    font-size: 2rem;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+
+.loading {
+    display: none;
+    position: absolute;
+    top: 50%;
+    left: 42%;
+    justify-content: center;
+    align-items: center;
+    height: 200px;
+    width: 200px;
+    border: 5px solid #ffffff50;
+    border-top: 5px solid white;
+    border-radius: 50%;
+z-index: 1;
+    animation: girar 6s linear infinite;
+}
+
+@keyframes girar {
+    form {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+
+}
+
+#overlay{
+    display: none;
+    left: 0;
+    right: 0;
+    background-color: rgba(0, 0, 0, 0.328);
+    width: 100vw;
+    height: 100vh;
+    z-index: 10;
+}
+
+.cadastro {
+    color: blue;
+    font-size: 1.01rem;
+}
+
+.cadastro:hover {
+
+    cursor: pointer;
+    font-size: 1.2rem;
+
+}
+
+@media screen and (max-width:700px) {
+
+    #modalLogin,
+    #modalCadastro{
+        position: absolute;
+        font-size: 0.8rem;
+        top: 60%;
+         height: 40vh;
+         width: 60vw;
+         transform: translate(-50%,-50%);
+    }
+
+    #modalLogin button,
+    #modalCadastro button{
+        width: 50vw;
+    }
+    
+    .enunciadoLogin{
+        font-size: 1.2rem;
+
+    }
+}

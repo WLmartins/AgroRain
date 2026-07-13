@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu inicial</title>
+    <link rel="icon" href="../img/icons/siteIcon.png">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="http://unpkg.com/leaflet/dist/leaflet.css">
+
+</head>
+
+<body>
+    <header id="header">
+        <div id="logo">
+            <img src="img/leaf.png" alt="leaf" width="20px">
+            <span class="spnLogo" onclick="closeMenu()" title="Menu">AgroRain</span>
+        </div>
+
+        <div class="loading" id="loading"></div>
+        <div id="temperature">
+            <div id="weatherImage"></div>
+            <Span id="spnWeather" class="spnWeather"></Span>
+        </div>
+
+        <div id="painel">
+            <div class="btn" onclick="newPlot()" title="Alt+n">
+                <img src="img/icons/more.png" alt="more" height="20px">
+                <span data-lang="newP"></span>
+            </div>
+
+            <div class="btn" onclick="tst()">
+                <img src="img/icons/graphic.png" alt="more" height="20px">
+                <span data-lang="statistics"></span>
+            </div>
+            <div class="btn" onclick="removeLocalS()">
+                <img src="img/icons/settings.png" alt="more" height="20px">
+                <span data-lang="settings"></span>
+            </div>
+            <div class="menuD">
+                <div class="btn" onclick="closeMenu()">
+                    <img src="img/icons/menu.png" alt="more" height="20px" title="Alt+m">
+                    <span data-lang="menu"></span>
+                </div>
+            </div>
+
+        </div>
+        <div class="admFather">
+            <span class="nameFarmDisplay">Fazenda Progresso</span>
+            <span>&or;</span>
+        </div>
+    </header>
+
+    <section id="section1">
+        <div id="content">
+            <div id="registerFarm">
+                <span> Registre sua fazenda</span>
+
+                <div>
+                <label for="nome">Nome da fazenda</label>
+                    <input type="text" title="nome" id="nameFarm" placeholder="Ex: Fazenda Santa Rita">
+                </div>
+            </div>
+
+            <div class="line1">
+                <div id="gratings">
+                    <span id="gratt">Bem-vindo,Administrador!</span>
+                    <p>Acompanhe o clima e a performance dos seus talhões em tempo real</p>
+                </div>
+            </div>
+
+            <div class="line2">
+                <div id="qqPlot" class="infoDivLine">
+                    <span data-lang="registeredPlots" id="cardRegistered"></span>
+
+                    <div class="nextColumn">
+                        <span id="countPlot">0</span>
+                        <img src="img/field1.png" alt="field">
+                    </div>
+                </div>
+                <div id="TTarea" class="infoDivLine">
+                    <span data-lang="totalArea" class="cardArea"></span>
+
+                    <div class="nextColumn">
+                        <span id="countArea"></span>
+                        <img src="img/field2.png" alt="field">
+                    </div>
+
+                </div>
+                <div id="qqRain" class="infoDivLine">
+                    <span data-lang="accumulatedRainfall"></span>
+                    <div class="nextColumn">
+                        <span id="countRain">0 mm</span>
+                        <img src="img/rain.png" alt="field">
+                    </div>
+                </div>
+                <div id="alerts" class="infoDivLine">
+                    <span data-lang="activeAlerts"></span>
+                    <div class="nextColumn">
+                        <span id="countPlot">0</span>
+                        <img src="img/bell.png" alt="field">
+                    </div>
+                </div>
+            </div>
+
+            <div class="block1">
+                <div id="areaPlot" class="areaPlot">
+                    <table id="tablePlots">
+
+
+
+                        <thead>
+                            <span data-lang="plot" class="titlleTable"></span>
+                            <tr>
+                                <th><span data-lang="name"></span></th>
+                                <th><span data-lang="area"></span></th>
+                                <th><span data-lang="lastRain"></span></th>
+                                <th><span data-lang="accumulated"></span></th>
+                                <th><span data-lang="status"></span></th>
+
+                            </tr>
+                        </thead>
+                        <tbody id="tbodyTable">
+
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="map">
+
+                </div>
+
+            </div>
+            <div id="graphicRain">
+
+            </div>
+            <div id="weatherForecast">
+
+            </div>
+
+            <div id="recentAlerts">
+
+            </div>
+        </div>
+
+        <div class="modalAlerts" id="modalAlert">
+            <span data-lang="alertLang" id="nameAlert"></span>
+            <span id="notification">Campo obrigatorio! [Talhão]</span>
+
+        </div>
+
+        <div id="modalPlotSettings">
+            <span id="namePlotSettings">tstyst</span>
+            <label for=""></label>
+        </div>
+
+        <div id="menuAddPlot" class="menuAddPlot">
+            <div class="addPlot">
+                <label for="namePlot"><span data-lang="namePlot"></span></label>
+                <input type="text" id="namePlot">
+                <label for="haPlot">Hectares</label>
+                <input type="text" id="haPlot">
+                <button id="btnConfirm" onclick="saveNewPlot()"><span data-lang="save"></span></button>
+            </div>
+        </div>
+
+        <div class="sideBlock">
+            <div id="sideMenu">
+                <div class="admFatherS">
+                    <span class="nameFarmDisplay">Fazenda Progresso</span>
+                    <span>&or;</span>
+                </div>
+                <span onclick="theme()">
+                    tema
+                </span>
+
+                <div><span data-lang="plot" onclick="plotSideMenu()"></span></div>
+
+                <select id="nationalLang">
+                    <option value="0">Selecionar</option>
+                    <option value="pt">Português</option>
+                    <option value="en">Inglês</option>
+                </select>
+                <div>
+                    <span onclick="quitAccount()">Sair</span>
+                </div>
+                <div id="closeMenu">
+
+                    <span id="spnClose" onclick="closeMenu()">
+                        &lt Recolher menu;
+                    </span>
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+</body>
+<script src="script/globals.js"></script>
+<script src="script/main.js"></script>
+<script src="script/functions.js"></script>
+<script src="script/script.js"></script>
+
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="/css/login.css">
+</head>
+
+<body>
+    <div id="overlay"></div>
+    <header>
+        <div id="logo">
+            <img src="../img/leaf.png" alt="leaf" width="50px" height="60px">
+            <span class="spnLogo" onclick="closeMenu()" title="Menu">AgroRain</span>
+        </div>
+    </header>
+
+    <section>
+        <div class="loading" id="loading"></div>
+
+        <div id="modalLogin">
+            <span class="enunciadoLogin"> Faça seu login</span>
+            <label for="emailLogin"><span data-lang="email">E-mail</span></label>
+            <input type="email" id="emailLogin">
+            <label for="passwordLogin" data-lang="password"></label>
+            <input type="password" id="passwordLogin">
+            <div>
+                <span data-lang="noRegister">Não possui cadastro?</span>
+                <span class="cadastro" onclick="modalRegister()" data-lang="clickMregister"></span>
+            </div>
+            <button onclick="enterAccount()">Entrar</button>
+
+        </div>
+
+        <div id="modalCadastro">
+            <span class="enunciadoLogin" data-lang="register"></span>
+
+            <div class="campo">
+                <label for="nome"><span data-lang="name"></span></label>
+                <input type="text" id="name">
+            </div>
+            <div class="campo">
+                <label for="emailCad"><span>E-mail</span></label>
+                <input type="email" id="emailCad">
+
+            </div>
+            <div class="campo">
+                <label for="Telefone"><span data-lang="phone">Telefone</span></label>
+                <input type="tel" id="phone">
+
+
+            </div>
+            <div class="campo">
+                <label for="passwordLogin"><span data-lang="password"></span></label>
+                <input type="password" id="passwordRegister">
+
+
+            </div>
+            <div class="campo">
+
+                <label for="confrmPasswordLogin"><span data-lang="confirmPassword">Confirmar senha</span></label>
+                <input type="password" id="confirmPasswordLogin">
+            </div>
+
+
+            <button onclick="registerAccount()">Cadastrar</button>
+
+
+        </div>
+    </section>
+    </div>
+</body>
+<script src="/script/globals.js"></script>
+<script src="/script/login.js"></script>
+
+</html>

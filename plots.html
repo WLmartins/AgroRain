@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plots</title>
+    <link rel="icon" href="../img/icons/siteIcon.png">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+
+<body>
+    <header id="header">
+        <div id="logo">
+            <img src="img/leaf.png" alt="leaf" width="20px">
+            <span class="spnLogo" onclick="backHome()" title="Home">AgroRain</span>
+        </div>
+
+        <div class="loading" id="ldg"></div>
+        <div id="temperature">
+            <div id="imgW"></div>
+            <Span id="spnWeather" class="spnWeather"></Span>
+        </div>
+
+        <div id="painel">
+            <div class="btn" onclick="tst()">
+                <img src="img/icons/graphic.png" alt="more" height="20px">
+                <span data-lang="statistics"></span>
+            </div>
+            <div class="btn" onclick="tst()">
+                <img src="img/icons/settings.png" alt="more" height="20px">
+                <span data-lang="settings"></span>
+            </div>
+            
+            
+        <div class="admFather">
+            <span>Fazenda Progresso</span>
+            <span>&or;</span>
+        </div>
+    </header>
+    <section  id="section1">
+
+
+        <div class="block1">
+            <div id="areaPlot" class="areaPlot">
+                <table>
+                    <span data-lang="plot"></span>
+                    <tr>
+                        <th><span data-lang="name"></span></th>
+                        <th><span data-lang="area"></span></th>
+                        <th><span data-lang="lastRain"></span></th>
+                        <th><span data-lang="accumulated"></span></th>
+                        <th><span data-lang="status"></span></th>
+
+                    </tr>
+                      <tbody id="tbodyTable">
+
+                        </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+</body>
+<script src="../script/globals.js"></script>
+<script src="../script/functions.js"></script>
+<script src="../script/script.js"></script>
+
+</html>

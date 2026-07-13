@@ -1,0 +1,601 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    background-color: #f5f7fe;
+    height: 100%;
+    overflow: hidden;
+}
+
+header {
+    background-color: #232222;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: auto;
+    height: 8vh;
+    min-height: 80px;
+    padding: 10px 20px;
+
+}
+
+#section1 {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    height: 100%;
+
+}
+
+#content {
+    height: 100%;
+    transition: 0.2s;
+}
+
+#content.blur {
+    background-color: rgb(17, 16, 16);
+
+    opacity: 0.5;
+    backdrop-filter: blur(2px);
+
+}
+
+#temperature {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    left: 2px;
+    top: 2px;
+}
+
+#menuBtn {
+
+    position: relative;
+    display: flex;
+    right: 20px;
+    gap: 10px;
+
+}
+
+#painel {
+    position: relative;
+    display: flex;
+    top: 2px;
+    gap: 5px;
+    height: 100%;
+}
+
+.btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1vh;
+    gap: 10px;
+    border-left: solid 2px rgba(99, 84, 84, 0.218);
+    border-right: solid 2px rgba(89, 77, 77, 0.291);
+    color: rgb(217, 226, 218);
+    transition: transform 0.2s ease-in-out;
+
+}
+
+
+.weatherInfo {
+
+    display: flex;
+    align-items: center;
+    font-size: 0.5rem;
+    color: rgb(217, 226, 218);
+    gap: 15px;
+
+}
+
+#logo {
+
+    font: bolder 18pt arial;
+    color: rgb(217, 226, 218);
+    transition: 0.2s ease-in-out;
+}
+
+
+
+#weatherImage img {
+
+    width: 30px;
+    max-width: 50px;
+}
+
+#weatherImage span {
+    font-size: 1rem;
+
+}
+
+.loading {
+    position: relative;
+    justify-content: center;
+    align-items: center;
+    display: none;
+    height: 50px;
+    width: 50px;
+    border: 5px solid #ffffff50;
+    border-top: 5px solid white;
+    border-radius: 50%;
+    animation: girar 6s linear infinite;
+}
+
+.menuAddPlot {
+    position: absolute;
+    top: -100%;
+    left: -50%;
+    border-radius: 10px;
+    box-shadow: 0px 0px 8px rgba(34, 139, 34, 0.8);
+    width: 50vw;
+    max-width: 100px;
+    min-width: 700px;
+    height: auto;
+    opacity: 0;
+    transition: 0.5s ease-in-out;
+}
+
+.menuAddPlot.open {
+    transform: translate(-50%, -50%);
+    top: 50%;
+    left: 50%;
+    display: block;
+    opacity: 1;
+}
+
+.addPlot {
+
+    font: bold 15pt times;
+    flex-wrap: wrap;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4%;
+    gap: 10px;
+
+
+}
+
+.addPlot input {
+    min-width: 200px;
+    min-height: 30px;
+}
+
+#tablePlots {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+
+}
+
+tbody {
+    width: 100%;
+}
+
+
+
+#areaPlot {
+    display: flex;
+    flex-direction: column;
+    border-radius: 10px;
+    width: 45vw;
+    box-shadow: 0px 0px 8px rgba(34, 139, 34, 0.8);
+    padding: 0;
+    max-height: 40vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+
+
+
+}
+
+table thead {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: #f5f7fe;
+
+
+}
+
+
+
+table th {
+
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 1.2rem;
+
+
+
+}
+
+tbody td {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 1.2rem;
+    border-bottom: solid 1px rgba(0, 0, 0, 0.16);
+
+}
+
+tbody tr {
+    width: 100%;
+    transform: scale(1.01);
+    transition: 0.2s ease-in-out;
+}
+
+tbody tr:hover {
+    cursor: pointer;
+    transform: scale(1.03);
+    font-size: 1.5rem;
+
+}
+
+.titlleTable {
+    position: sticky;
+    font-size: 1.5rem;
+    align-items: center;
+    text-align: center;
+    background-color: #f5f7fe;
+    z-index: 10;
+    top: 0;
+
+}
+
+
+
+.infoDivLine {
+    box-shadow: 0px 0px 8px rgba(34, 139, 34, 0.8);
+    display: flex;
+    flex-direction: column;
+    width: auto;
+    border-radius: 10px;
+    gap: 8px;
+    padding: 20px;
+    width: 18vw;
+    height: 15vh;
+    max-height: 15vh;
+
+}
+
+.nextColumn {
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    justify-content: space-between;
+
+}
+
+.nextColumn img {
+    width: 35px;
+}
+
+.infoDivLine span {
+    font-size: 1.2rem;
+    font-weight: bold;
+
+}
+
+#countPlot,
+#countArea {
+    font-size: 1.3rem;
+    width: 40%;
+
+}
+
+#gratings span {
+    font: bold 20px arial;
+
+}
+
+#sideMenu {
+
+    display: none;
+    box-shadow: 3px 0px 8px rgba(34, 139, 34, 0.8);
+    padding: 10px 20px 20px;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 200px;
+    height: 90vh;
+    min-height: 650px;
+    transform: translateX(-200%);
+    transition: 0.2s;
+
+
+}
+
+#sideMenu.open {
+    display: flex;
+    transform: translateX(0);
+}
+
+#spnClose {
+    display: flex;
+    margin: auto;
+    font: bold 13px arial;
+
+}
+
+.btn:hover,
+#logo:hover {
+    transform: scale(1.05);
+    cursor: pointer;
+
+}
+
+.admFather span {
+    color: rgb(217, 226, 218);
+}
+
+.admFatherS {
+    display: none;
+}
+
+.menuD {
+    display: none;
+}
+
+.line1 {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    padding: 20px 30px;
+
+}
+
+.line2 {
+    display: flex;
+    gap: 100px;
+    padding: 20px 30px;
+    flex-wrap: wrap;
+}
+
+.block1 {
+    display: flex;
+    gap: 20px;
+    padding: 20px 30px;
+}
+
+
+.sideBlock {
+    position: fixed;
+    display: flex;
+    gap: 20px;
+}
+
+.modalAlerts {
+    position: absolute;
+    box-shadow: 3px 0px 8px rgba(34, 139, 34, 0.8);
+    border-radius: 10px;
+    width: auto;
+    height: auto;
+    transform: translate(-50%, -50%);
+    background-color: rgb(253, 253, 253);
+    left: 50%;
+    top: 20%;
+    display: none;
+    transition: 0.2s ease-in-out;
+    z-index: 1000;
+
+
+}
+
+.modalAlerts.opened {
+
+    display: block;
+    animation: piscar 0.5s infinite;
+    animation-iteration-count: 4;
+
+}
+
+@keyframes piscar {
+    from {
+        opacity: 0.3;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+#nameAlert {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    font-size: 1.2rem;
+    padding: 5px;
+    color: red;
+    font: bold
+}
+
+#notification {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    padding: 20px;
+    font-size: 1.2rem;
+    font: bolder;
+}
+
+#modalPlotSettings {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    width: 200px;
+    height: 200px;
+    transform: translate(-50%, -50%);
+    box-shadow: 0px 0px 8px rgba(34, 139, 34, 0.8);
+    border-radius: 10px;
+    background-color: #f5f7fe;
+    z-index: 1000;
+}
+
+#namePlotSettings {
+
+    font-size: 1.5rem;
+
+}
+
+.modalAlerts.actived {
+    display: block;
+}
+
+#map {
+    box-shadow: 0px 0px 8px rgba(34, 139, 34, 0.8);
+    border-radius: 10px;
+    width: 40vw;
+    height: 40vh;
+}
+
+#registerFarm {
+    position: absolute;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    left: 50%;
+    top: 50%;
+    width: 200px;
+    height: auto;
+    padding: 10px;
+    transform: translate(-50%, -50%);
+    box-shadow: 0px 0px 8px rgba(34, 139, 34, 0.8);
+    border-radius: 10px;
+    background-color: #f5f7fe;
+    z-index: 10000;
+
+
+}
+
+.nameFarmDisplay:hover{
+    cursor: pointer;
+}
+
+@keyframes girar {
+    form {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+
+}
+
+@media screen and (max-width:700px) {
+
+    body {
+
+        overflow: scroll;
+    }
+
+    header {
+        min-height: 60px;
+        position: inherit;
+        width: 100%;
+    }
+
+    #logo {
+        display: none;
+    }
+
+    #painel span {
+        display: none;
+    }
+
+    #painel img {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    #menuAddPlot {
+        max-width: 50px;
+        min-width: 250px;
+        height: auto;
+    }
+
+    .menuD {
+        display: flex;
+    }
+
+    #addPlot {
+
+        flex-wrap: wrap;
+        flex-direction: column;
+        align-items: center;
+        font: bold 15pt times;
+        padding: 6%;
+    }
+
+    .spnPhrase span {
+        display: none;
+    }
+
+    .admFatherS {
+        display: block;
+    }
+
+    .admFather {
+        display: none;
+    }
+
+    .btn {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+
+    }
+
+    #sideMenu {
+        min-height: 85vh;
+        max-height: 50vh;
+    }
+
+    .line2 {
+        gap: 10px;
+    }
+
+    #areaPlot {
+        min-width: 80vw;
+    }
+
+    .infoDivLine span {
+        font-size: 0.9rem;
+    }
+
+    .infoDivLine img {
+        display: none;
+    }
+
+    #map {
+        display: none;
+    }
+
+}
+
+.dark {
+    background: #2E2E2E;
+    color: rgb(217, 226, 218);
+}
+
+.ligth {
+    background-color: #f5f7fe;
+    box-shadow: 0px 0px 8px rgba(34, 139, 34, 0.8);
+}
+
+.side {
+    background-color: #262c33;
+    box-shadow: 0px 0px 15px rgba(80, 120, 255, 0.12);
+}
