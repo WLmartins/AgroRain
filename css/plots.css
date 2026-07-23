@@ -1,0 +1,99 @@
+.menuAddPlot {
+    position: absolute;
+    top: -100%;
+    left: -50%;
+    border-radius: 10px;
+    box-shadow: 0px 0px 8px rgba(34, 139, 34, 0.8);
+    width: 50vw;
+    max-width: 100px;
+    min-width: 700px;
+    height: auto;
+    opacity: 0;
+    transition: 0.5s ease-in-out;
+}
+
+.menuAddPlot.open {
+    transform: translate(-50%, -50%);
+    top: 50%;
+    left: 50%;
+    display: block;
+    opacity: 1;
+}
+
+.addPlot {
+    font: bold 15pt times;
+    flex-wrap: wrap;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4%;
+    gap: 10px;
+}
+
+.addPlot input {
+    min-width: 200px;
+    min-height: 30px;
+}
+
+#tablePlots {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+tbody {
+    width: 100%;
+}
+
+#areaPlot {
+    display: flex;
+    flex-direction: column;
+    border-radius: 10px;
+    width: 45vw;
+    box-shadow: 0px 0px 8px rgba(34, 139, 34, 0.8);
+    padding: 0;
+    max-height: 40vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+table thead {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: #f5f7fe;
+}
+
+table th {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 1.2rem;
+}
+
+tbody td {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 1.2rem;
+    border-bottom: solid 1px rgba(0, 0, 0, 0.16);
+}
+
+tbody tr {
+    width: 100%;
+    transform: scale(1.01);
+    transition: 0.2s ease-in-out;
+}
+
+tbody tr:hover {
+    cursor: pointer;
+    transform: scale(1.03);
+    font-size: 1.5rem;
+}
+
+.titlleTable {
+    position: sticky;
+    font-size: 1.5rem;
+    align-items: center;
+    text-align: center;
+    background-color: #f5f7fe;
+    z-index: 10;
+    top: 0;
+}

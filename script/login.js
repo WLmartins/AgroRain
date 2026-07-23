@@ -2,11 +2,11 @@
 document.addEventListener("DOMContentLoaded", () => {
     loadLang()
     console.log(userLocal)
-    if (userLocal && !paginaAtual.includes("dashboard.html")) {
+    if (userLocal && !paginaAtual.includes("./html/dashboard.html")) {
         setTimeout(() => {
 
 
-            window.location = "dashboard.html"
+            window.location = "./html/dashboard.html"
             email.value = ""
             password.value = ""
         }, 5000)

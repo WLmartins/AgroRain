@@ -7,7 +7,8 @@
     <title>Menu inicial</title>
     <link rel="icon" href="../img/icons/siteIcon.png">
     <link rel="stylesheet" href="../css/style.css">
-    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="../css/plots.css">
+    <link rel="manifest" href="../manifest.json">
     <link rel="stylesheet" href="http://unpkg.com/leaflet/dist/leaflet.css">
 
 </head>
@@ -15,7 +16,7 @@
 <body>
     <header id="header">
         <div id="logo">
-            <img src="img/leaf.png" alt="leaf" width="20px">
+            <img src="../img/leaf.png" alt="leaf" width="20px">
             <span class="spnLogo" onclick="closeMenu()" title="Menu">AgroRain</span>
         </div>
 
@@ -27,21 +28,21 @@
 
         <div id="painel">
             <div class="btn" onclick="newPlot()" title="Alt+n">
-                <img src="img/icons/more.png" alt="more" height="20px">
+                <img src="../img/icons/more.png" alt="more" height="20px">
                 <span data-lang="newP"></span>
             </div>
 
             <div class="btn" onclick="tst()">
-                <img src="img/icons/graphic.png" alt="more" height="20px">
+                <img src="../img/icons/graphic.png" alt="more" height="20px">
                 <span data-lang="statistics"></span>
             </div>
             <div class="btn" onclick="removeLocalS()">
-                <img src="img/icons/settings.png" alt="more" height="20px">
+                <img src="../img/icons/settings.png" alt="more" height="20px">
                 <span data-lang="settings"></span>
             </div>
             <div class="menuD">
                 <div class="btn" onclick="closeMenu()">
-                    <img src="img/icons/menu.png" alt="more" height="20px" title="Alt+m">
+                    <img src="../img/icons/menu.png" alt="more" height="20px" title="Alt+m">
                     <span data-lang="menu"></span>
                 </div>
             </div>
@@ -77,7 +78,7 @@
 
                     <div class="nextColumn">
                         <span id="countPlot">0</span>
-                        <img src="img/field1.png" alt="field">
+                        <img src="../img/field1.png" alt="field">
                     </div>
                 </div>
                 <div id="TTarea" class="infoDivLine">
@@ -85,7 +86,7 @@
 
                     <div class="nextColumn">
                         <span id="countArea"></span>
-                        <img src="img/field2.png" alt="field">
+                        <img src="../img/field2.png" alt="field">
                     </div>
 
                 </div>
@@ -93,14 +94,14 @@
                     <span data-lang="accumulatedRainfall"></span>
                     <div class="nextColumn">
                         <span id="countRain">0 mm</span>
-                        <img src="img/rain.png" alt="field">
+                        <img src="../img/rain.png" alt="field">
                     </div>
                 </div>
                 <div id="alerts" class="infoDivLine">
                     <span data-lang="activeAlerts"></span>
                     <div class="nextColumn">
                         <span id="countPlot">0</span>
-                        <img src="img/bell.png" alt="field">
+                        <img src="../img/bell.png" alt="field">
                     </div>
                 </div>
             </div>
@@ -200,9 +201,10 @@
 
     <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
 </body>
-<script src="script/globals.js"></script>
-<script src="script/main.js"></script>
-<script src="script/functions.js"></script>
-<script src="script/script.js"></script>
+<script src="../script/globals.js"></script>
+<script src="../script/main.js"></script>
+<script src="../script/ui.js"></script>
+<script src="../script/functions.js"></script>
+<script src="../script/events.js"></script>
 
 </html>

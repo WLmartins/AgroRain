@@ -1,15 +1,18 @@
 {
   "name": "agrorain",
   "version": "1.0.0",
+  "main": "server.js",
   "scripts": {
-    "start": "lite-server"
+     "dev": "nodemon server.js",
+    "start": "node server.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "description": "",
   "devDependencies": {
-    "lite-server": "^2.6.1"
+    "lite-server": "^2.6.1",
+    "prettier": "^3.9.5"
   },
   "dependencies": {
     "express": "^5.2.1",
